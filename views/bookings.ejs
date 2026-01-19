@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bookings | Hotel Management System</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        .sidebar {
+            width: 230px;
+            height: 100vh;
+            background: #2c3e50;
+            position: fixed;
+            left: 0;
+            top: 0;
+            color: white;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            padding: 20px 0;
+            margin: 0;
+            background: #1a252f;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 15px 20px;
+            text-decoration: none;
+            border-bottom: 1px solid #34495e;
+        }
+
+        .sidebar a:hover {
+            background: #34495e;
+        }
+
+        .topbar {
+            margin-left: 230px;
+            height: 60px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .content {
+            margin-left: 230px;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #2c3e50;
+            color: white;
+        }
+
+        select, input {
+            padding: 8px;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn-book {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-checkout {
+            background: #e67e22;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Hotel HMS</h2>
+    <a href="/">Dashboard</a>
+    <a href="/rooms">Rooms</a>
+    <a href="/guests">Guests</a>
+    <a href="/bookings">Bookings</a>
+    <a href="/payments">Payments</a>
+    <a href="/auth/logout">Logout</a>
+</div>
+
+<div class="topbar">
+    <h3>Bookings</h3>
+    <div>Welcome, <strong><%= user.name %></strong></div>
+</div>
+
+<div class="content">
+
+    <div class="card">
+        <h2>New Booking</h2>
+
+        <form action="/bookings/add" method="POST">
+            <div class="form-grid">
+
+                <select name="guestId" required>
+                    <option value="">Select Guest</option>
+                    <% guests.forEach(g => { %>
+                        <option value="<%= g._id %>"><%= g.name %> - <%= g.phone %></option>
+                    <% }) %>
+                </select>
+
+                <select name="roomId" required>
+                    <option value="">Select Room</option>
+                    <% rooms.forEach(r => { %>
+                        <option value="<%= r._id %>">
+                            Room <%= r.roomNumber %> (<%= r.roomType %>)
+                        </option>
+                    <% }) %>
+                </select>
+
+                <input type="date" name="checkInDate" required>
+                <input type="date" name="checkOutDate" required>
+
+                <input type="number" name="totalAmount" placeholder="Total Amount" required>
+
+            </div>
+
+            <button class="btn btn-book">Book Room</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Booking Records</h2>
+
+        <table>
+            <tr>
+                <th>Guest</th>
+                <th>Room</th>
+                <th>Check-In</th>
+                <th>Check-Out</th>
+                <th>Status</th>
+                <th>Amount</th>
+                <th>Action</th>
+            </tr>
+
+            <% bookings.forEach(b => { %>
+                <tr>
+                    <td><%= b.guestId.name %></td>
+                    <td>Room <%= b.roomId.roomNumber %></td>
+                    <td><%= b.checkInDate.toDateString() %></td>
+                    <td><%= b.checkOutDate.toDateString() %></td>
+                    <td><%= b.bookingStatus %></td>
+                    <td>₹ <%= b.totalAmount %></td>
+                    <td>
+                        <% if (b.bookingStatus !== 'Checked-Out') { %>
+                            <a class="btn btn-checkout" href="/bookings/checkout/<%= b._id %>">
+                                Checkout
+                            </a>
+                        <% } %>
+                    </td>
+                </tr>
+            <% }) %>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

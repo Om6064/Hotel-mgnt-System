@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Guests | Hotel Management System</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        .sidebar {
+            width: 230px;
+            height: 100vh;
+            background: #2c3e50;
+            position: fixed;
+            left: 0;
+            top: 0;
+            color: white;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            padding: 20px 0;
+            margin: 0;
+            background: #1a252f;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 15px 20px;
+            text-decoration: none;
+            border-bottom: 1px solid #34495e;
+        }
+
+        .sidebar a:hover {
+            background: #34495e;
+        }
+
+        .topbar {
+            margin-left: 230px;
+            height: 60px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .content {
+            margin-left: 230px;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #2c3e50;
+            color: white;
+        }
+
+        .btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn-add {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #e74c3c;
+            color: white;
+        }
+
+        input {
+            padding: 8px;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>Hotel HMS</h2>
+    <a href="/">Dashboard</a>
+    <a href="/rooms">Rooms</a>
+    <a href="/guests">Guests</a>
+    <a href="/bookings">Bookings</a>
+    <a href="/payments">Payments</a>
+    <a href="/auth/logout">Logout</a>
+</div>
+
+<!-- Topbar -->
+<div class="topbar">
+    <h3>Guests</h3>
+    <div>Welcome, <strong><%= user.name %></strong></div>
+</div>
+
+<!-- Content -->
+<div class="content">
+
+    <div class="card">
+        <h2>Add Guest</h2>
+
+        <form action="/guests/add" method="POST">
+            <div class="form-grid">
+                <input type="text" name="name" placeholder="Guest Name" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="text" name="phone" placeholder="Phone" required>
+                <input type="text" name="address" placeholder="Address" required>
+                <input type="text" name="idProof" placeholder="ID Proof" required>
+            </div>
+            <button class="btn btn-add">Add Guest</button>
+        </form>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+        <h2>Guest List</h2>
+
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>ID Proof</th>
+                <th>Action</th>
+            </tr>
+
+            <% guests.forEach(g => { %>
+                <tr>
+                    <td><%= g.name %></td>
+                    <td><%= g.email %></td>
+                    <td><%= g.phone %></td>
+                    <td><%= g.address %></td>
+                    <td><%= g.idProof %></td>
+                    <td>
+                        <a class="btn btn-delete" href="/guests/delete/<%= g._id %>">Delete</a>
+                    </td>
+                </tr>
+            <% }) %>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

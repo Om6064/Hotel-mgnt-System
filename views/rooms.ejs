@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+    <h2>Rooms</h2>
+    <form action="/rooms/add" method="POST">
+        <input name="roomNumber" placeholder="Room Number" />
+        <input name="roomType" placeholder="Type" />
+        <button>Add Room</button>
+    </form>
+
+
+    <ul>
+        <% rooms.forEach(r=> { %>
+            <li>Room <%= r.roomNumber %> - <%= r.status %>
+            </li>
+            <% }) %>
+    </ul>
+    <%- include('partials/footer') %>
